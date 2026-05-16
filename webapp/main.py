@@ -35,3 +35,11 @@ def generate(body: Body):
     """
     string = base64.b64encode(os.urandom(64))[:body.length].decode('utf-8')
     return {'token': string}
+
+class Text(BaseModel):
+    text: str
+
+@app.post("/checksum")
+def generate_checksum(data: Text):
+    checksum = base64.b64encode(data.text.encode()).decode()
+    return {"checksum": checksum}
